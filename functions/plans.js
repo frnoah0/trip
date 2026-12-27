@@ -1,9 +1,7 @@
 const reply = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'private, no-store'}})
 
 export async function onRequest({request,env}) {
-  const key = env.TRIP_KEY
-  if(!key || !env.DB) return reply('Missing configuration',503)
-  if(request.headers.get('X-Trip')!==key) return reply('Invalid trip link',403)
+  if(!env.DB) return reply('Missing D1 binding DB',503)
   const db=env.DB
   if(request.method==='POST'){
     const raw=await request.text()

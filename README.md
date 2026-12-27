@@ -12,8 +12,7 @@ The trip Worker uses worker.js and serves public/ through ASSETS. The DB binding
 
 1. Run schema.sql once in the D1 console to create the events table if needed.
 2. Commit and push the Worker and configuration to the connected production branch.
-3. In the trip Worker settings, add TRIP_KEY as a secret under Variables and Secrets, then deploy. Use a random hex value and keep it out of Git.
-4. Append # followed by the secret to https://trip.ptcstuntpros.workers.dev/ to open the editable itinerary. Anyone with the full link can read, edit and delete events. Rotate the secret to revoke old links.
-5. Save an event and refresh a second browser with the full link to verify persistence.
+3. Open https://trip.ptcstuntpros.workers.dev/ directly. Anyone can view, add, change and delete events. Keep sensitive information out of the itinerary.
+4. Save an event and refresh a second browser to verify persistence.
 
 The API lives in functions/plans.js. Local testing uses server.js and a separate SQLite database.

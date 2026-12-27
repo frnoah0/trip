@@ -60,8 +60,13 @@ async function sync(change){
   saving=!!change
   const ticket=++generation
   try{
-    const r=await fetch('/plans',{cache:'no-store',headers:{'X-Trip':location.hash.slice(1)||'local'},method:change?'POST':'GET',body:JSON.stringify(change)})
+    const r=await fetch('/plans',{cache:'no-store',method:change?'POST':'GET',body:JSON.stringify(change)})
     if(r.status===409){modal.close();saving=false;await sync();alert('Someone changed this event. Reopen it to review their edits.');return}
+    if(r.status===503 && ticket===generation){
+      $('status').textContent='Itinerary unavailable. Check the Cloudflare D1 binding named DB.'
+      if(change)alert('Database unavailable. Your changes were not saved.')
+      return
+    }
     if(!r.ok)throw Error()
     const next=await r.json()
     if(ticket!==generation)return
@@ -69,18 +74,17 @@ async function sync(change){
     if(change){day=change.day;modal.close()}
     if(change||JSON.stringify(next)!==JSON.stringify(plans)){plans=next;render()}
   }catch{
-    if(ticket===generation)$('status').textContent='Disconnected. Check the server and open the full trip link.'
+    if(ticket===generation)$('status').textContent='Could not load the itinerary. Refresh to try again.'
     if(change)alert('Could not save. Check the connection and event name.')
   }finally{if(ticket===generation)saving=false}
 }
 $('share').onclick=async()=>{
-  if(!location.hash)return alert('Use the complete family link to share. For local Wi-Fi, restart with start.cmd --share.')
+  const link=location.origin+'/'
   try{
-    await navigator.clipboard.writeText(location.href)
+    await navigator.clipboard.writeText(link)
     alert('Link copied. Anyone with this link can view and edit the trip.')
-  }catch{prompt('Anyone with this link can view and edit the trip.',location.href)}
+  }catch{prompt('Anyone with this link can view and edit the trip.',link)}
 }
-window.addEventListener('hashchange',()=>location.reload())
 window.addEventListener('pageshow',e=>{if(e.persisted)sync()})
 render()
 sync()
