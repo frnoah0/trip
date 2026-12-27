@@ -22,14 +22,21 @@
 </svg>
 <div><strong>DEC 29, 2026 &nbsp; / &nbsp; JAN 5, 2027</strong><h1>Puerto Rico</h1><em>Eight days on island time</em></div>
 </section>
-<nav id="days"></nav>
-<article><div><h2 id="date"></h2>Puerto Rico time · AST</div><button id="add">＋ Add event</button></article>
-<p id="status" role="status"></p>
+
+<nav id="days" aria-label="Trip dates"></nav>
+<article><div><h2 id="date"></h2><div id="summary"></div></div><button id="add">＋ Add event</button></article>
+<div class="tools">
+<div class="switch"><button id="daily">Day</button><button id="all">Whole trip</button></div>
+<button id="refresh">↻ Refresh</button>
+</div>
+<p id="status" role="status">Loading itinerary…</p>
 <div id="hours"></div>
+<details id="picker"><summary>Choose a start time</summary><div id="slots"></div></details>
+<div id="toast" role="status"></div>
 </main>
 <dialog><form>
 <h2 id="heading"></h2>
-<label>Event<input id="eventName" required maxlength="100" placeholder="Sunset swim"></label>
+<label>Event<input id="eventName" autofocus required maxlength="100" placeholder="Sunset swim"></label>
 <label>Date<select id="when"></select></label>
 <label>Start time<input id="clock" type="time" required></label>
 <label>Location and notes<textarea id="notes" maxlength="600" rows="3"></textarea></label>
