@@ -1,0 +1,6 @@
+plans.json*
+*.sqlite*
+.wrangler/
+.dev.vars*
+.env*
+node_modules/

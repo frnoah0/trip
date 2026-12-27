@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(1120px,94%);background:#fffbf1;color:#103f40;font:16px "Segoe UI",sans-serif;padding-bottom:50px}
+header,article,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:78px;font-size:21px}
+span{color:coral;font-size:31px;vertical-align:middle}
+button,input,select,textarea{font:inherit;color:inherit}
+button{border:0;background:transparent;font-weight:600;cursor:pointer;border-radius:30px;padding:12px 20px}
+button:hover{background:#ffe1bf}
+header button{border:1px solid;font-size:14px}
+section{position:relative;overflow:hidden;border-radius:24px;height:clamp(280px,28vw,340px);display:flex;align-items:center}
+svg{position:absolute;width:100%;height:100%}
+section div{position:relative;text-align:center;margin:-4% 0 0 13%}
+strong{letter-spacing:2px;font-size:13px}
+h1,h2,em{font-family:Georgia,serif}
+h1{font-size:clamp(50px,8vw,102px);letter-spacing:-.07em;margin:0 0 4px;font-style:italic}
+em{font-size:23px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:24px 0 30px}
+nav button{padding:13px 0;background:#fff;border:1px solid #e3dfd1;border-radius:15px;font-size:14px}
+nav b{display:block;font-size:19px;margin-top:4px}
+[aria-pressed=true],#add,footer button:last-child{background:#006d68;color:white}
+:is([aria-pressed=true],#add,footer button:last-child):hover{background:#124748}
+article{font-size:14px;margin-bottom:20px}
+h2{font-size:clamp(21px,3vw,33px);margin:0 0 5px}
+.row{border-top:1px solid #dedfd4;min-height:61px;padding:6px 0}
+.row div{flex:1;min-width:0}
+time{width:85px;text-align:right;font-weight:600;font-size:14px;margin-right:10px}
+.row>button{font-size:22px;padding:5px 12px}
+.plan{display:block;background:#d9eee5;text-align:left;width:100%;border-radius:10px;margin:3px 0;overflow-wrap:anywhere}
+small{display:block;white-space:pre-wrap;font-weight:400}
+dialog{border:none;border-radius:20px;color:inherit;width:min(420px,94%);padding:26px}
+dialog::backdrop{background:#002b3299}
+label{display:block;margin:15px 0;font-weight:600}
+input,select,textarea{display:block;width:100%;padding:10px;margin-top:5px;border:1px solid #abc3be;border-radius:8px;font-weight:400}
+#remove{color:#ae3620;margin-right:auto}
+footer{justify-content:flex-end;gap:0}
+footer button{padding:10px 14px}
+@media(max-width:760px){
+nav{grid-template-columns:repeat(4,1fr);margin:14px 0 22px}
+nav button{padding:8px 0}
+nav b{font-size:16px}
+section div{margin:-25px auto 0}
+section{height:235px}
+h1{font-size:15vw}
+em{font-size:18px}
+time{width:61px;margin:0}
+#add{padding:12px;white-space:nowrap}
+header{height:66px}
+}

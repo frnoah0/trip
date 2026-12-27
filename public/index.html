@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerto Rico • Family itinerary</title>
+<link rel="stylesheet" href="style.css">
+<header><b><span>☀</span> Family trip</b><button id="share">Share trip ↗</button></header>
+<main>
+<section>
+<svg id="coast" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ff995f"/><stop offset="1" stop-color="#ffe6a4"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H1200V260H0z"/>
+<circle fill="#fff1b2" cx="857" cy="163" r="99"/>
+<path fill="#518d80" d="M0 152Q130 145 324 237L690 244Q770 212 815 219Q930 235 1030 164T1200 120V300H0"/>
+<path fill="#008c91" d="M0 235H1200V360H0z"/>
+<path fill="#31bcb3" d="M0 251Q560 285 1200 248V360H0"/>
+<g id="ripples"/>
+<path fill="#fff1cc" d="M0 253Q260 259 543 321T1200 310V360H0"/>
+<path fill="#ffcb83" d="M0 263Q260 269 543 331T1200 320V360H0"/>
+<g id="palms" fill="#07494a"/>
+<path fill="none" stroke="#154949" stroke-width="3" d="M692 92q12 -3 20 8q3 -11 17 -15M742 64q9 0 14 7q4 -9 13 -10"/>
+</svg>
+<div><strong>DEC 29, 2026 &nbsp; / &nbsp; JAN 5, 2027</strong><h1>Puerto Rico</h1><em>Eight days on island time</em></div>
+</section>
+<nav id="days"></nav>
+<article><div><h2 id="date"></h2>Puerto Rico time · AST</div><button id="add">＋ Add event</button></article>
+<p id="status" role="status"></p>
+<div id="hours"></div>
+</main>
+<dialog><form>
+<h2 id="heading"></h2>
+<label>Event<input id="eventName" required maxlength="100" placeholder="Sunset swim"></label>
+<label>Date<select id="when"></select></label>
+<label>Start time<input id="clock" type="time" required></label>
+<label>Location and notes<textarea id="notes" maxlength="600" rows="3"></textarea></label>
+<footer><button type="button" id="remove">Delete</button><button type="button" id="cancel">Cancel</button><button>Save</button></footer>
+</form></dialog>
+<script src="app.js"></script>
+</html>
