@@ -6,21 +6,14 @@ Run .\start.cmd from this folder in VS Code. Open http://127.0.0.1:3030/ and sto
 
 Local edits stay in local.sqlite. The cloud database is separate. Run node test.mjs with the server stopped to exercise the API using an empty in-memory database. For temporary trusted Wi-Fi testing, use .\start.cmd --share and the LAN URL printed in the terminal. This local preview uses unencrypted HTTP.
 
-## Cloudflare Pages setup
+## Cloudflare Workers deployment
 
-1. Create a Cloudflare D1 database called puerto-rico. Run the contents of schema.sql in its SQL console.
-2. Connect a Git repository containing this folder to Cloudflare Pages. Set the root to the directory containing package.json, public and functions. Select no framework, use exit 0 as the build command and public as the output directory. Only public should be served as static files. Dashboard drag-and-drop does not deploy the function.
-3. Under Pages project settings, bind the production D1 database to DB. Add a production secret called TRIP_KEY using a random 64-character hex string. Generate one locally with the PowerShell command below. Keep it out of Git. Do not use local as the key.
-4. Redeploy after configuring the binding and secret. Leave preview deployments disconnected or use a different test database and key.
-5. Open https://YOUR-PROJECT.pages.dev/#YOUR_KEY replacing both placeholders. Share the entire link only with family. The landing page is public. The key grants read, edit and delete access to all events. To revoke old links, change the secret and redeploy.
-6. Test by adding an event in one browser and refreshing another with the full link. Changes appear on refresh and after saving. Outdated edits are rejected.
+The trip Worker uses worker.js and serves public/ through ASSETS. The DB binding in wrangler.json points to D1. Keep the repository root as the build root, leave the build command empty and use npx wrangler deploy as the deploy command.
 
-~~~powershell
-node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
-~~~
+1. Run schema.sql once in the D1 console to create the events table if needed.
+2. Commit and push the Worker and configuration to the connected production branch.
+3. In the trip Worker settings, add TRIP_KEY as a secret under Variables and Secrets, then deploy. Use a random hex value and keep it out of Git.
+4. Append # followed by the secret to https://trip.ptcstuntpros.workers.dev/ to open the editable itinerary. Anyone with the full link can read, edit and delete events. Rotate the secret to revoke old links.
+5. Save an event and refresh a second browser with the full link to verify persistence.
 
-## Files
-
-Edit public/index.html, public/style.css and public/app.js for the website. functions/plans.js handles GET and POST at /plans. server.js is only for local development. The public/_routes.json file limits function calls to the API.
-
-https://developers.cloudflare.com/pages/functions/bindings/
+The API lives in functions/plans.js. Local testing uses server.js and a separate SQLite database.

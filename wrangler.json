@@ -1,0 +1,16 @@
+{
+  "name": "trip",
+  "main": "worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "puerto-rico",
+      "database_id": "5c99bbb5-f005-4c90-a023-ed3a1b86f5ba"
+    }
+  ]
+}
